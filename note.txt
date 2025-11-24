@@ -1,0 +1,5 @@
+# Step one :
+    - go mode init github.com/dam/go-api
+    - go install github.com/air-verse/air@latest
+    - air -v
+    - air init
