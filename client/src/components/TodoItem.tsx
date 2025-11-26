@@ -2,8 +2,9 @@ import { Badge, Box, Button, Flex, Input, Spinner, Text } from "@chakra-ui/react
 import { FaCheckCircle } from "react-icons/fa";
 import { MdDelete, MdEdit } from "react-icons/md";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import React, { useState } from "react";
+import { useState } from "react";
 import type { Todo } from "./TodoList";
+import { BASE_URL } from "../App";
 
 const TodoItem = ({ todo }: { todo: Todo }) => {
   const queryClient = useQueryClient();
@@ -34,7 +35,7 @@ const TodoItem = ({ todo }: { todo: Todo }) => {
   const { mutate: deleteTodo, isPending: isDeleting } = useMutation({
     mutationKey: ["deleteTodo", todo._id],
     mutationFn: async () => {
-      const res = await fetch(`http://localhost:5000/api/todos/${todo._id}`, {
+      const res = await fetch(BASE_URL+`${todo._id}`, {
         method: "DELETE",
       });
       const data = await res.json();
@@ -48,7 +49,7 @@ const TodoItem = ({ todo }: { todo: Todo }) => {
   const { mutate: editTodo, isPending: isEditingPending } = useMutation({
     mutationKey: ["editTodo", todo._id],
     mutationFn: async (body: string) => {
-      const res = await fetch(`http://localhost:5000/api/todos/${todo._id}`, {
+      const res = await fetch(BASE_URL+`${todo._id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ body }),

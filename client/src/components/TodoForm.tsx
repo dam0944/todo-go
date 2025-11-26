@@ -3,6 +3,7 @@ import { Button, Flex, Input, Spinner } from "@chakra-ui/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import React, { useState, useRef } from "react";
 import { IoMdAdd } from "react-icons/io";
+import { BASE_URL } from "../App";
 
 const TodoForm = () => {
   const [newTodo, setNewTodo] = useState("");
@@ -13,7 +14,7 @@ const TodoForm = () => {
   const { mutate: createTodo, isPending: isCreating } = useMutation({
     mutationKey: ["createTodo"],
     mutationFn: async () => {
-      const res = await fetch(`http://localhost:5000/api/todos`, {
+      const res = await fetch(BASE_URL+`/todos`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

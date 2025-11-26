@@ -1,6 +1,7 @@
 import { Flex, Spinner, Stack, Text } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
 import TodoItem from "./TodoItem";
+import { BASE_URL } from "../App";
 // import { BASE_URL } from "../App";
 
 export type Todo = {
@@ -13,7 +14,7 @@ const TodoList = () => {
 	const { data: todos, isLoading } = useQuery<Todo[]>({
 		queryKey: ["todos"],
 		queryFn: async () => {
-		const res = await fetch("http://localhost:5000/api/todos");
+		const res = await fetch(BASE_URL+"/api/todos");
 
 		const data = await res.json().catch(() => []);
 
